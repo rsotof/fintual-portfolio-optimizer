@@ -5,3 +5,7 @@ services:
     plan: free
     healthCheckPath: /health
     autoDeploy: true
+    envVars:
+      # El plan free tiene 512 MB: un solo worker evita que el proceso se quede sin memoria
+      - key: WEB_CONCURRENCY
+        value: "1"
