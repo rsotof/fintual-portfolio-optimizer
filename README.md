@@ -5,14 +5,14 @@ Servicio REST en Python que recibe retornos diarios de un universo de activos y 
 - **Endpoint:** `POST /optimize-portfolio` (`multipart/form-data`)
 - **Docs interactivas (Swagger):** `GET /docs`
 - **Health check:** `GET /health`
-- **URL pública:** `https://<TU-SERVICIO>.onrender.com` ← *reemplazar después del deploy*
+- **URL pública:** `https://fintual-portfolio-optimizer-ayar.onrender.com`
 
 ---
 
 ## Uso
 
 ```bash
-curl -X POST https://<TU-SERVICIO>/optimize-portfolio \
+curl -X POST https://fintual-portfolio-optimizer-ayar.onrender.com/optimize-portfolio \
   -H "Content-Type: multipart/form-data" \
   -F "file=@sample_data/returns.csv" \
   -F "risk_level=1.0" \
