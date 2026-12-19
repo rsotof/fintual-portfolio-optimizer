@@ -44,7 +44,7 @@ jobs:
           curl -sf -X POST localhost:8000/optimize-portfolio \
             -F "file=@sample_data/returns.csv" -F "risk_level=1.0" -F "max_weight=0.15"
       - name: Escaneo de vulnerabilidades
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: portfolio-optimizer
           severity: CRITICAL,HIGH
