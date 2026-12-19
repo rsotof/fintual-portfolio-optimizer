@@ -1,0 +1,55 @@
+[project]
+name = "portfolio-optimizer"
+version = "1.0.0"
+description = "API REST de optimización de portafolios (Markowitz robusto)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "B",        # bugbear
+  "UP",       # pyupgrade
+  "SIM",      # simplify
+  "N",        # pep8-naming
+  "S",        # bandit (seguridad)
+  "PL",       # pylint
+  "RUF",
+]
+ignore = [
+  "PLR0913",  # el endpoint recibe varios parámetros por diseño
+  "PLR2004",  # constantes mágicas en tests y validaciones numéricas
+  "RUF001", "RUF002", "RUF003",  # tildes y caracteres en español
+  "B008",     # File()/Form()/Query() en defaults es el patrón de FastAPI
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85

@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest==9.1.1
+pytest-cov
+httpx
+ruff==0.16.9
+mypy==2.3.1
+pandas-stubs
+pre-commit

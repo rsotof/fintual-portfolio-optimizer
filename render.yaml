@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: portfolio-optimizer
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true

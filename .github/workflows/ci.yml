@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, tipos y tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: |
+          ruff check app tests
+          ruff format --check app tests
+      - name: Tipos
+        run: mypy app
+      - name: Tests y cobertura
+        run: pytest --cov --cov-report=term-missing
+
+  docker:
+    name: Build y smoke test de la imagen
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t portfolio-optimizer .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8000:8000 --name api portfolio-optimizer
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/optimize-portfolio \
+            -F "file=@sample_data/returns.csv" -F "risk_level=1.0" -F "max_weight=0.15"
+      - name: Escaneo de vulnerabilidades
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: portfolio-optimizer
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
